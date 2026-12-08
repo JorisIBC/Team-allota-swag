@@ -1,0 +1,8 @@
+First Prompt
+Build a web app as a single-file index.html.
+User: An international student start-up team of 4-6 people working remotely across countries.
+Problem: Big decisions happen in a group chat: the loudest voice wins, quiet members are not heard, and nobody is sure what was decided.
+Screens: Five steps in order: 1) the decision and 2-4 options, 2) criteria with weights, 3) each member scores the options privately, one after another, with earlier scores hidden, 4) results, 5) a decision message to copy.
+Main feature: A weighted decision matrix built from everyone's private scores, with warnings for groupthink (scores too similar) and a randomly assigned devil's advocate who must add one counterargument before the decision can be finalised.
+Look: Clean, mobile-friendly, with one invented example decision already filled in and labelled as example data.
+Keep it simple. Build version 1 now; I will ask for changes one at a time.
