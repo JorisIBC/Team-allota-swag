@@ -1,8 +1,7 @@
-First Prompt
 Build a web app as a single-file index.html.
-User: An international student start-up team of 4-6 people working remotely across countries.
-Problem: Big decisions happen in a group chat: the loudest voice wins, quiet members are not heard, and nobody is sure what was decided.
-Screens: Five steps in order: 1) the decision and 2-4 options, 2) criteria with weights, 3) each member scores the options privately, one after another, with earlier scores hidden, 4) results, 5) a decision message to copy.
-Main feature: A weighted decision matrix built from everyone's private scores, with warnings for groupthink (scores too similar) and a randomly assigned devil's advocate who must add one counterargument before the decision can be finalised.
-Look: Clean, mobile-friendly, with one invented example decision already filled in and labelled as example data.
+User: A manager at a company that is merging with another company from a different country.
+Problem: Leaders decide quickly and confidently, and find out where the two working cultures clash only later, when it is expensive.
+Screens: Five steps in order: 1) how confident are you that integration will go smoothly (0-100%), 2) rate company A and company B on six working-culture factors with sliders, 3) a clash map showing the biggest gaps, 4) for the three biggest gaps, a hypothesis and a choice of cheap experiments with cost and a success criterion, 5) a decision board where each hypothesis is marked untested, supported or refuted, with a summary to copy.
+Main feature: The clash map compares the two cultures and warns about overconfidence (high confidence but big gaps), groupthink (only leaders rated, no junior staff view) and escalation (money already committed).
+Look: Clean, mobile-friendly, with one invented example merger already filled in and labelled as example data.
 Keep it simple. Build version 1 now; I will ask for changes one at a time.
