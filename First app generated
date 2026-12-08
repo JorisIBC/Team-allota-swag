@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FairCall – decide together, across borders</title>
+<meta name="description" content="FairCall helps international student start-up teams make big decisions fairly, on evidence, and communicate them clearly.">
+<style>
+:root{
+--bg:#f6f4ef;--card:#fff;--ink:#1d1d1f;--muted:#6b6b70;--line:#e4e1d8;
+--brand:#2f5bea;--brand-soft:#e8eeff;--ok:#1f8a4c;--ok-soft:#e3f5ea;
+--warn:#b26a00;--warn-soft:#fff3dc;--bad:#c0392b;--bad-soft:#fde8e6;
+--r:14px;
+}
+{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;font-size:16px}
+header{background:var(--ink);color:#fff;padding:14px 16px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.3px}
+.logo span{color:#8fb0ff}
+.tag{font-size:13px;color:#c9c9cf}
+.wrap{max-width:900px;margin:0 auto}
+main{padding:14px}
+nav.steps{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.steps button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer;color:var(--ink)}
+nav.steps button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+nav.steps button.done{border-color:var(--ok);color:var(--ok)}
+nav.steps button.on.done{color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+h2{margin:0 0 4px;font-size:22px}
+h3{margin:0 0 8px;font-size:17px}
+p.lead{margin:0 0 12px;color:var(--muted)}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.row>{flex:1 1 140px}
+.btn{display:inline-block;border:0;background:var(--brand);color:#fff;padding:10px 14px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;margin:6px 6px 0 0}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.btn.small{padding:6px 10px;font-size:14px}
+.btn.danger{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.btn.ok{background:var(--ok)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;background:var(--brand-soft);color:var(--brand);margin:2px 4px 2px 0}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.note{padding:10px 12px;border-radius:10px;font-size:14px;margin:10px 0}
+.note.info{background:var(--brand-soft)}
+.note.ok{background:var(--ok-soft)}
+.note.warn{background:var(--warn-soft)}
+.note.bad{background:var(--bad-soft)}
+details.theory{background:#fbfaf6;border:1px dashed #cfc9b8;border-radius:10px;padding:8px 12px;margin:10px 0;font-size:14px}
+details.theory summary{cursor:pointer;font-weight:700;color:#5a4a1a}
+.members{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:14px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.doneChip{border-color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.scroll{overflow-x:auto}
+.bar{height:10px;background:#eee;border-radius:6px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--brand)}
+.opt{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.opt .t{font-weight:700}
+.muted{color:var(--muted);font-size:14px}
+.big{font-size:28px;font-weight:800}
+pre.msg{white-space:pre-wrap;background:#fbfaf6;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.navbtns{display:flex;justify-content:space-between;margin-top:6px}
+.hidden-box{background:repeating-linear-gradient(45deg,#f2f0ea,#f2f0ea 10px,#ebe8df 10px,#ebe8df 20px);border-radius:10px;padding:16px;text-align:center;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
+.score-sel{width:60px;padding:5px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div><div class="logo">Fair<span>Call</span></div><div class="tag">Big decisions for international teams: fair, on evidence, clearly told.</div></div>
+<div>
+<button class="btn small ghost" style="background:transparent;color:#fff;border-color:#fff" onclick="loadExample()">Load example</button>
+<button class="btn small ghost" style="background:transparent;color:#fff;border-color:#fff" onclick="resetAll()">New decision</button>
+</div>
+</div></header>
+<nav class="steps" id="nav"></nav>
+<main><div class="wrap" id="app"></div></main>
+<footer>FairCall · hackathon build · data stays in this browser only (no account, no server)</footer>
+<script>
+/* ---------- state ---------- /
+const KEY='faircall-v1';
+const STEPS=['1 Team','2 Frame','3 Silent ideas','4 Evaluate','5 Challenge','6 Decide & tell'];
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function blank(){return{
+step:0,
+team:[],
+d:{title:'',context:'',deadline:'',reversible:'',type:'',rule:'',condition:'',owner:'',method:''},
+options:[],concerns:{},ideasDone:{},revealed:false,activeMember:null,
+criteria:[{id:uid(),name:'Evidence that it works',w:4},{id:uid(),name:'Cost',w:3},{id:uid(),name:'Fits our goal',w:5}],
+scores:{},scoreDone:{},
+outcomes:{},
+da:{member:'',text:'',reply:''},gt:{},lenses:{},esc:{continuing:'',sunk:'',fresh:'',kill:''},
+final:{option:'',why:'',next:'',review:''},acks:{},history:[],rulebook:[]
+};}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function set(path,val,rerender){let o=S,p=path.split('.');for(let i=0;i<p.length-1;i++){o[p[i]]=o[p[i]]??{};o=o[p[i]]}o[p.at(-1)]=val;save();if(rerender)render()}
+function go(i){S.step=i;save();render();window.scrollTo({top:0,behavior:'smooth'})}
+const member=id=>S.team.find(m=>m.id===id);
+const mname=id=>member(id)?.name||'—';
+/* ---------- calculations ---------- /
+function matrix(){
+const scorers=S.team.filter(m=>S.scoreDone[m.id]);
+const wsum=S.criteria.reduce((a,c)=>a+Number(c.w||0),0)||1;
+return S.options.map(o=>{
+const per=scorers.map(m=>{
+let t=0;S.criteria.forEach(c=>{t+=Number(c.w||0)Number(S.scores[m.id]?.[o.id]?.[c.id]||3)});return t/wsum;
+});
+const avg=per.length?per.reduce((a,b)=>a+b,0)/per.length:0;
+const spread=per.length?Math.max(...per)-Math.min(...per):0;
+return{o,avg,spread,n:per.length};
+}).sort((a,b)=>b.avg-a.avg);
+}
+function leader(){const m=matrix();return m.length&&m[0].n?m[0].o:null}
+function outcomeStats(oid){
+const list=S.outcomes[oid]||[];if(!list.length)return null;
+const vals=list.map(x=>Number(x.v||0));
+const psum=list.reduce((a,x)=>a+Number(x.p||0),0);
+const ev=list.reduce((a,x)=>a+Number(x.p||0)/100Number(x.v||0),0);
+return{ev,psum,min:Math.min(...vals),max:Math.max(...vals),avg:vals.reduce((a,b)=>a+b,0)/vals.length};
+}
+function contributions(){
+return S.team.map(m=>{
+let n=0;const parts=[];
+const ideas=S.options.filter(o=>o.by===m.id).length;if(ideas){n+=ideas;parts.push(ideas+' idea(s)')}
+if((S.concerns[m.id]||'').trim()){n++;parts.push('concern')}
+if(S.scoreDone[m.id]){n++;parts.push('scored')}
+if(S.da.member===m.id&&S.da.text.trim()){n++;parts.push("devil's advocate")}
+if(S.acks[m.id]){n++;parts.push('confirmed')}
+return{m,n,parts};
+});
+}
+const IDIOMS=['ballpark','touch base','on the same page','low-hanging fruit','circle back','no-brainer','piece of cake','ball is in your court','hit the ground running','think outside the box','move the needle','deep dive','bandwidth','game changer','up in the air','call it a day','get the ball rolling','back to square one','in the loop','asap','eod','tbd','fyi','imo','imho','lol','btw','gonna','wanna','kinda'];
+function plainCheck(text){
+const issues=[];const low=' '+text.toLowerCase()+' ';
+IDIOMS.forEach(i=>{if(new RegExp('[^a-z]'+i.replace(/ /g,'\s+')+'[^a-z]').test(low))issues.push('“'+i+'” may confuse non-native speakers. Say it directly.')});
+text.split(/(?<=[.!?])\s+|
++/).forEach(s=>{const w=s.trim().split(/\s+/).filter(Boolean).length;if(w>22)issues.push('Long sentence ('+w+' words): “'+s.trim().slice(0,50)+'…”. Split it.')});
+if(/\b[A-Z]{5,}\b/.test(text))issues.push('WORDS IN CAPITALS can read as shouting.');
+if(/!{2,}|?{2,}/.test(text))issues.push('Several !! or ?? can read as angry.');
+return issues;
+}
+function theory(title,body){return `<details class="theory"><summary>📘 Course model: ${title}</summary><div style="margin-top:6px">${body}</div></details>`}
+/* ---------- step renderers ---------- /
+function stepTeam(){
+return `<div class="card"><h2>Who is in the team?</h2>
+<p class="lead">Add everyone, not only the people who talk most. FairCall checks later that every person had a voice.</p>
+${S.team.map(m=>`<div class="row" style="margin-bottom:6px">
+<input value="${esc(m.name)}" placeholder="Name" oninput="member('${m.id}').name=this.value;save()">
+<input value="${esc(m.country)}" placeholder="Country" oninput="member('${m.id}').country=this.value;save()">
+<input value="${esc(m.lang)}" placeholder="First language" oninput="member('${m.id}').lang=this.value;save()">
+<button class="btn small danger" style="flex:0 0 auto" onclick="S.team=S.team.filter(x=>x.id!=='${m.id}');save();render()">Remove</button>
+</div>`).join('')}
+<button class="btn small ghost" onclick="S.team.push({id:uid(),name:'',country:'',lang:''});save();render()">+ Add member</button>
+${S.team.length<2?'<div class="note warn">Add at least 2 members, or press <b>Load example</b> at the top to see a full demo.</div>':''}
+</div>
+<div class="card"><h3>The problem FairCall solves</h3>
+<div class="note bad"><b>65%</b> of high-potential start-ups fail because of conflict among co-founders (Noam Wasserman, Harvard Business School). <a href="https://www.entrepreneur.com/leadership/harvard-business-school-professor-says-65-of-startups-fail/370367" target="_blank" rel="noopener">Source</a></div>
+<p class="muted">Gen Z founding teams are often friends, sometimes in different countries, who decide everything in a group chat. Small decisions are argued again and again, big ones are rushed, and nobody has practised disagreeing at work.</p>
+<p class="muted" style="margin:0">In a group chat, messages get misread, the loudest voice wins, quiet members are not heard, and disagreement turns personal. FairCall moves big decisions into 6 short steps: <b>frame → think alone first → score on evidence → challenge → decide → tell everyone clearly.</b></p></div>
+${navBtns(S.team.length>=2)}`;
+}
+function stepFrame(){
+const d=S.d;
+const condInfo={certainty:'You know the results of each option. → A <b>decision matrix</b> is enough.',risk:'You can estimate the chances of each result. → Add an <b>expected value</b> table.',uncertainty:'You cannot estimate the chances. → Compare <b>best and worst cases</b> and prefer small, reversible tests.'};
+return `<div class="card"><h2>Frame the decision</h2>
+<p class="lead">Agree what you are deciding and how, <b>before</b> anyone argues for an answer.</p>
+<label>What exactly are we deciding? (one question)</label>
+<input value="${esc(d.title)}" placeholder="e.g. Which channel gets our €2,000 launch budget?" oninput="set('d.title',this.value)">
+<label>Why now? What happens if we don't decide?</label>
+<textarea oninput="set('d.context',this.value)">${esc(d.context)}</textarea>
+<div class="row">
+<div><label>Decide by</label><input type="date" value="${esc(d.deadline)}" onchange="set('d.deadline',this.value)"></div>
+<div><label>Can we undo it later?</label><select onchange="set('d.reversible',this.value)">
+${opt('','Choose…',d.reversible)}${opt('yes','Yes, easy to undo',d.reversible)}${opt('no','No, hard or costly to undo',d.reversible)}</select></div>
+</div>
+${d.reversible==='no'&&d.deadline&&(new Date(d.deadline)-new Date())/864e5<2?'<div class="note bad"><b>Big and rushed.</b> This is hard to undo, and you have less than 2 days. Can you move the deadline, or make a small reversible test first?</div>':''}
+${d.reversible==='yes'?'<div class="note ok">Easy to undo. Don't over-discuss it: decide quickly, then review.</div>':''}
+</div>
+${(S.rulebook||[]).length?`<div class="card"><h3>📘 Our rule book</h3><p class="muted">Decided once, not argued again. If your question is covered here, just apply the rule.</p>${S.rulebook.map((x,i)=>`<div class="opt"><div class="t">${esc(x.q)}</div><div class="muted">${esc(x.rule)}</div><button class="btn small danger" onclick="S.rulebook.splice(${i},1);save();render()">Remove</button></div>`).join('')}</div>`:''}
+<div class="card"><h3>A. Is this a new kind of decision?</h3>
+<div class="row">
+<button class="btn ${d.type==='programmed'?'':'ghost'}" onclick="set('d.type','programmed',true)">We decide this often – there is a rule</button>
+<button class="btn ${d.type==='non'?'':'ghost'}" onclick="set('d.type','non',true)">It is new, big or unclear</button>
+</div>
+${d.type==='programmed'?`<div class="note ok"><b>Programmed decision.</b> Don't hold a debate. Write the rule and apply it.</div>
+<label>Our rule</label><textarea placeholder="e.g. Any spend under €50 is approved by the person who owns that task." oninput="set('d.rule',this.value)">${esc(d.rule)}</textarea>
+<button class="btn ghost" onclick="if(S.d.rule.trim()){S.rulebook=S.rulebook||[];S.rulebook.push({q:S.d.title||'Routine decision',rule:S.d.rule});save();render()}">📘 Save to rule book</button>
+<button class="btn ok" onclick="go(5)">Apply the rule → go to “Decide & tell”</button>`:''}
+${d.type==='non'?`<div class="note info"><b>Non-programmed decision.</b> It needs the full process: everyone's ideas, evidence and a challenge.</div>`:''}
+${theory('Programmed vs non-programmed decisions','<b>Programmed</b> decisions repeat and can follow a rule or procedure, so they should not take team time. <b>Non-programmed</b> decisions are new, unclear and important, so they need the full process. FairCall sends each type down a different path, and keeps a <b>rule book</b> so small decisions are not argued again and again.')}
+</div>
+${d.type==='non'?`<div class="card"><h3>B. How much do we know about the results?</h3>
+<div class="row">${['certainty','risk','uncertainty'].map(c=>`<button class="btn ${d.condition===c?'':'ghost'}" onclick="set('d.condition','${c}',true)">${c[0].toUpperCase()+c.slice(1)}</button>`).join('')}</div>
+${d.condition?`<div class="note info">${condInfo[d.condition]}</div>`:''}
+${theory('Certainty, risk and uncertainty','Under <b>certainty</b> all the information is known. Under <b>risk</b> the outcomes are known and you can put probabilities on them. Under <b>uncertainty</b> you know the goals but not the chances. FairCall changes the Evaluate step to match.')}
+</div>
+<div class="card"><h3>C. Who decides, and how? (agree this first)</h3>
+<div class="row">
+<div><label>Decision rule</label><select onchange="set('d.method',this.value)">
+${opt('','Choose…',d.method)}${opt('consensus','Consensus – everyone can live with it',d.method)}${opt('majority','Majority vote after scoring',d.method)}${opt('owner','Owner decides after hearing everyone',d.method)}</select></div>
+<div><label>Decision owner</label><select onchange="set('d.owner',this.value)">${opt('','Choose…',d.owner)}${S.team.map(m=>opt(m.id,m.name,d.owner)).join('')}</select></div>
+</div>
+<p class="muted">Agreeing the rule before the debate stops the "loudest voice wins" problem: everyone knows how the final call is made.</p>
+</div>`:''}
+${navBtns(d.title&&d.type==='non'&&d.condition&&d.method)}`;
+}
+function stepIdeas(){
+const allDone=S.team.length&&S.team.every(m=>S.ideasDone[m.id]);
+const a=S.activeMember&&member(S.activeMember)?S.activeMember:null;
+const mine=S.options.filter(o=>o.by===a);
+let html=`<div class="card"><h2>Silent ideas round</h2>
+<p class="lead">Everyone writes options and evidence <b>alone</b> before seeing anyone else's. Pass the phone, or each person opens the app on their turn.</p>
+<div class="members">${S.team.map(m=>`<button class="chip ${a===m.id?'on':''} ${S.ideasDone[m.id]?'doneChip':''}" onclick="S.activeMember='${m.id}';save();render()">${S.ideasDone[m.id]?'✅ ':''}${esc(m.name||'?')}</button>`).join('')}</div>
+${theory('Group decisions & groupthink','<b>Groupthink</b> happens when people want to agree so much that they stop thinking critically. Writing ideas <b>alone and anonymously first</b> (brainwriting) stops early anchoring and lets quiet members be heard. Ideas are shown with no names, so they are judged on evidence, not on who said them.')}
+</div>`;
+if(a&&!S.revealed){
+html+=`<div class="card"><h3>${esc(mname(a))}'s turn – only ${esc(mname(a))} should look now</h3>
+${S.ideasDone[a]?`<div class="note ok">You are done. Your input is hidden until everyone has finished.</div><button class="btn small ghost" onclick="S.ideasDone['${a}']=false;save();render()">Edit my input</button>`:`
+${mine.map(o=>`<div class="opt"><div class="row"><input value="${esc(o.name)}" placeholder="Option" oninput="S.options.find(x=>x.id==='${o.id}').name=this.value;save()"><button class="btn small danger" style="flex:0 0 auto" onclick="S.options=S.options.filter(x=>x.id!=='${o.id}');save();render()">✕</button></div>
+<label>Evidence (data, source, test result, link)</label><textarea oninput="S.options.find(x=>x.id==='${o.id}').evidence=this.value;save()">${esc(o.evidence)}</textarea></div>`).join('')}
+<button class="btn small ghost" onclick="S.options.push({id:uid(),name:'',evidence:'',by:'${a}'});save();render()">+ Add an option</button>
+<label>Any worry you would not say in the group chat?</label>
+<textarea oninput="S.concerns['${a}']=this.value;save()">${esc(S.concerns[a])}</textarea>
+<button class="btn ok" onclick="S.ideasDone['${a}']=true;S.activeMember=null;save();render()">I'm done – hide my input</button>`}
+</div>`;
+}else if(!S.revealed){
+html+=`<div class="card"><div class="hidden-box">🙈 ${S.options.length} idea(s) hidden · ${S.team.filter(m=>S.ideasDone[m.id]).length}/${S.team.length} members done<br>Pick your name above to add yours.</div></div>`;
+}
+if(!S.revealed){
+html+=`<div class="card"><button class="btn" ${allDone?'':'disabled'} onclick="S.revealed=true;save();render()">Reveal all ideas (anonymous)</button>
+${allDone?'':`<p class="muted">Waiting for: ${S.team.filter(m=>!S.ideasDone[m.id]).map(m=>esc(m.name)).join(', ')}</p>
+<button class="btn small ghost" onclick="if(confirm('Reveal before everyone has finished? Their silence will show in the fairness report.')){S.revealed=true;save();render()}">Reveal anyway</button>`}</div>`;
+}else{
+const concerns=S.team.map(m=>S.concerns[m.id]).filter(c=>c&&c.trim());
+html+=`<div class="card"><h3>All options (names hidden)</h3>
+<p class="muted">Remove duplicates. Options without evidence are flagged – find some before you score.</p>
+${S.options.map((o,i)=>`<div class="opt"><div class="t">Option ${String.fromCharCode(65+i)}: ${esc(o.name||'(no name)')}
+${(o.evidence||'').trim()?'<span class="pill ok">has evidence</span>':'<span class="pill warn">no evidence yet</span>'}</div>
+<div class="muted">${esc(o.evidence)}</div>
+<button class="btn small danger" onclick="if(confirm('Remove this option?')){S.options=S.options.filter(x=>x.id!=='${o.id}');save();render()}">Remove duplicate</button></div>`).join('')||'<p class="muted">No options yet.</p>'}
+${concerns.length?`<h3 style="margin-top:14px">Anonymous worries</h3>${concerns.map(c=>`<div class="note warn">“${esc(c)}”</div>`).join('')}`:''}
+<button class="btn small ghost" onclick="S.revealed=false;save();render()">Hide again / add more</button></div>`;
+}
+return html+navBtns(S.revealed&&S.options.length>=2);
+}
+function stepEvaluate(){
+const a=S.activeMember&&member(S.activeMember)?S.activeMember:null;
+const m=matrix();
+let html=`<div class="card"><h2>Evaluate on evidence</h2>
+<p class="lead">Agree the criteria and weights first. Then each person scores <b>privately</b>. FairCall shows where you really disagree.</p>
+<h3>Criteria (weight 1–5)</h3>
+${S.criteria.map(c=>`<div class="row" style="margin-bottom:6px"><input value="${esc(c.name)}" oninput="S.criteria.find(x=>x.id==='${c.id}').name=this.value;save()">
+<select style="flex:0 0 80px" onchange="S.criteria.find(x=>x.id==='${c.id}').w=+this.value;save();render()">${[1,2,3,4,5].map(n=>opt(n,'w '+n,c.w)).join('')}</select>
+<button class="btn small danger" style="flex:0 0 auto" onclick="S.criteria=S.criteria.filter(x=>x.id!=='${c.id}');save();render()">✕</button></div>`).join('')}
+<button class="btn small ghost" onclick="S.criteria.push({id:uid(),name:'',w:3});save();render()">+ Add criterion</button>
+${theory('Decision matrix','A <b>decision matrix</b> lists options against weighted criteria. Each person scores each option 1–5 on each criterion; the weighted average ranks the options. FairCall also shows the <b>spread</b> between people: a big spread shows where the team must talk, so you discuss facts, not personalities.')}
+</div>
+<div class="card"><h3>Private scoring</h3>
+<div class="members">${S.team.map(x=>`<button class="chip ${a===x.id?'on':''} ${S.scoreDone[x.id]?'doneChip':''}" onclick="S.activeMember='${x.id}';save();render()">${S.scoreDone[x.id]?'✅ ':''}${esc(x.name)}</button>`).join('')}</div>`;
+if(a){
+html+=S.scoreDone[a]?`<div class="note ok">${esc(mname(a))} has scored. Scores stay private; only averages are shown.</div><button class="btn small ghost" onclick="S.scoreDone['${a}']=false;save();render()">Change my scores</button>`:
+`<p class="muted">${esc(mname(a))}: 1 = very poor, 5 = excellent</p><div class="scroll"><table><tr><th>Option</th>${S.criteria.map(c=>`<th>${esc(c.name)}</th>`).join('')}</tr>
+${S.options.map((o,i)=>`<tr><td><b>${String.fromCharCode(65+i)}</b> ${esc(o.name)}</td>${S.criteria.map(c=>`<td><select class="score-sel" onchange="S.scores['${a}']=S.scores['${a}']||{};S.scores['${a}']['${o.id}']=S.scores['${a}']['${o.id}']||{};S.scores['${a}']['${o.id}']['${c.id}']=+this.value;save()">${[1,2,3,4,5].map(n=>opt(n,n,S.scores[a]?.[o.id]?.[c.id]??3)).join('')}</select></td>`).join('')}</tr>`).join('')}
+</table></div><button class="btn ok" onclick="S.scoreDone['${a}']=true;S.activeMember=null;save();render()">Save my scores</button>`;
+}
+html+=`</div><div class="card"><h3>Results <span class="pill">${S.team.filter(x=>S.scoreDone[x.id]).length}/${S.team.length} scored</span></h3>`;
+if(!m.length||!m[0].n)html+=`<p class="muted">Results appear after the first person scores.</p>`;
+else html+=m.map((r,i)=>`<div style="margin:10px 0"><div class="row" style="align-items:center"><div style="flex:3"><b>${i===0?'🏆 ':''}${esc(r.o.name)}</b>
+${r.spread>=1.5?'<span class="pill bad">big disagreement – talk about this</span>':r.spread>=0.8?'<span class="pill warn">some disagreement</span>':'<span class="pill ok">team agrees</span>'}</div>
+<div style="flex:1;text-align:right"><b>${r.avg.toFixed(2)}</b>/5</div></div><div class="bar"><i style="width:${r.avg/5100}%"></i></div></div>`).join('');
+html+=`</div>`;
+const cond=S.d.condition;
+if(cond==='risk'||cond==='uncertainty'){
+html+=`<div class="card"><h3>${cond==='risk'?'Expected value (risk)':'Best / worst case (uncertainty)'}</h3>
+<p class="muted">${cond==='risk'?'For each option, list possible results, their chance (%) and value (€ or users). Chances should add up to 100%.':'You cannot estimate chances, so list the best and worst realistic result for each option.'}</p>
+${S.options.map(o=>{const st=outcomeStats(o.id);const list=S.outcomes[o.id]||[];return `<div class="opt"><div class="t">${esc(o.name)}</div>
+${list.map((x,j)=>`<div class="row" style="margin-top:6px"><input value="${esc(x.label)}" placeholder="Result" oninput="S.outcomes['${o.id}'][${j}].label=this.value;save()">
+${cond==='risk'?`<input type="number" style="flex:0 0 80px" value="${esc(x.p)}" placeholder="%" onchange="S.outcomes['${o.id}'][${j}].p=+this.value;save();render()">`:''}
+<input type="number" style="flex:0 0 110px" value="${esc(x.v)}" placeholder="Value" onchange="S.outcomes['${o.id}'][${j}].v=+this.value;save();render()">
+<button class="btn small danger" style="flex:0 0 auto" onclick="S.outcomes['${o.id}'].splice(${j},1);save();render()">✕</button></div>`).join('')}
+<button class="btn small ghost" onclick="(S.outcomes['${o.id}']=S.outcomes['${o.id}']||[]).push({label:'',p:'',v:''});save();render()">+ Result</button>
+${st?(cond==='risk'?`<div style="margin-top:6px"><b>Expected value: ${Math.round(st.ev).toLocaleString()}</b> ${Math.round(st.psum)!==100?`<span class="pill warn">chances add up to ${st.psum}%, not 100%</span>`:''}</div>`:
+`<div style="margin-top:6px">Worst: <b>${st.min.toLocaleString()}</b> · Best: <b>${st.max.toLocaleString()}</b> · Average: <b>${Math.round(st.avg).toLocaleString()}</b></div>`):''}
+</div>`}).join('')}
+${(()=>{const rows=S.options.map(o=>({o,st:outcomeStats(o.id)})).filter(x=>x.st);if(rows.length<2)return'';
+if(cond==='risk'){const b=rows.sort((x,y)=>y.st.ev-x.st.ev)[0];return `<div class="note info">Highest expected value: <b>${esc(b.o.name)}</b> (${Math.round(b.st.ev).toLocaleString()}).</div>`}
+const mm=[...rows].sort((x,y)=>y.st.min-x.st.min)[0],mx=[...rows].sort((x,y)=>y.st.max-x.st.max)[0];
+return `<div class="note info">Safest (best worst-case, <i>maximin</i>): <b>${esc(mm.o.name)}</b>. Most upside (<i>maximax</i>): <b>${esc(mx.o.name)}</b>. Under uncertainty, prefer a small, cheap test before committing.</div>`})()}
+${theory(cond==='risk'?'Expected value':'Decisions under uncertainty',cond==='risk'?'<b>Expected value</b> = Σ (probability × payoff). It turns "I have a feeling" into a number the team can check and argue about.':'When probabilities are unknown, compare the <b>worst case</b> (maximin – cautious), the <b>best case</b> (maximax – optimistic) and the average. Make reversible, small bets first.')}
+</div>`;
+}
+return html+navBtns(S.team.some(x=>S.scoreDone[x.id]));
+}
+function stepChallenge(){
+const L=leader();
+const GT=[
+['silent','Did anyone stay silent or only agree?'],
+['rush','Are we rushing because we want to finish, not because we are sure?'],
+['pressure','Did someone feel pressure to agree with the founder or the loudest person?'],
+['noevidence','Are we ignoring evidence that does not fit our favourite option?'],
+['unanimous','Does it only look like everyone agrees (no one said "no")?']
+];
+const LENSES=[
+['util','Utilitarian','Does it give the greatest good to the greatest number of people?'],
+['indiv','Individualism','Does it serve the long-term interest of the start-up and its members?'],
+['rights','Moral rights','Does it respect the rights of everyone affected (users, team, partners)?'],
+['justice','Justice','Is it fair and impartial – are costs and benefits shared fairly?']
+];
+const gtYes=GT.filter(g=>S.gt[g[0]]==='yes').length;
+return `<div class="card"><h2>Challenge the favourite</h2>
+<p class="lead">Current leader: <b>${L?esc(L.name):'— score options first —'}</b>. Before deciding, try hard to prove it wrong.</p></div>
+<div class="card"><h3>😈 Devil's advocate</h3>
+<p class="muted">One person is <b>assigned</b> to argue against the leader. It is their job, so it is not personal.</p>
+<div class="row"><select onchange="S.da.member=this.value;save();render()">${opt('','Choose…',S.da.member)}${S.team.map(m=>opt(m.id,m.name,S.da.member)).join('')}</select>
+<button class="btn small ghost" style="flex:0 0 auto" onclick="const q=S.team.filter(m=>m.id!==S.d.owner);S.da.member=(q.length?q:S.team)[Math.floor(Math.random()(q.length||S.team.length))].id;save();render()">🎲 Pick randomly</button></div>
+${S.da.member?`<label>${esc(mname(S.da.member))}: the strongest case AGAINST “${esc(L?.name||'the leader')}”</label>
+<textarea oninput="set('da.text',this.value)">${esc(S.da.text)}</textarea>
+<label>Team's answer to each point</label><textarea oninput="set('da.reply',this.value)">${esc(S.da.reply)}</textarea>`:''}
+${theory("Devil's advocate",'A <b>devil's advocate</b> is a person given the role of challenging the group's favourite. It brings out risks people are afraid to say and is one of the main cures for groupthink. Rotate the role so everyone practises dissent safely.')}
+</div>
+<div class="card"><h3>Groupthink check ${gtYes?`<span class="pill bad">${gtYes} warning(s)</span>`:''}</h3>
+${GT.map(([k,q])=>`<div class="row" style="align-items:center;margin:6px 0"><div style="flex:3">${q}</div>
+<div style="flex:0 0 auto"><button class="btn small ${S.gt[k]==='no'?'ok':'ghost'}" onclick="set('gt.${k}','no',true)">No</button><button class="btn small ${S.gt[k]==='yes'?'danger':'ghost'}" onclick="set('gt.${k}','yes',true)">Yes</button></div></div>`).join('')}
+${gtYes?'<div class="note bad">Groupthink risk. Go back: ask the silent members directly, or get one more piece of evidence before deciding.</div>':''}
+</div>
+<div class="card"><h3>🔥 Keep it task conflict, not friend conflict</h3>
+<p class="muted">Arguing about ideas helps. Arguing about people breaks friendships and start-ups.</p>
+${[['personal','Has anyone said “you always…” or attacked a person, not an idea?'],['hurt','Does anyone feel hurt or ignored after this discussion?'],['private','Is someone talking about the decision in a private side chat?']].map(([k,q])=>`<div class="row" style="align-items:center;margin:6px 0"><div style="flex:3">${q}</div>
+<div style="flex:0 0 auto"><button class="btn small ${S.gt[k]==='no'?'ok':'ghost'}" onclick="set('gt.${k}','no',true)">No</button><button class="btn small ${S.gt[k]==='yes'?'danger':'ghost'}" onclick="set('gt.${k}','yes',true)">Yes</button></div></div>`).join('')}
+${['personal','hurt','private'].some(k=>S.gt[k]==='yes')?'<div class="note bad">Pause the decision. Have a short video call (not chat). Each person says what they need, using “I” sentences. Then come back to the scores, not the people.</div>':''}
+</div>
+<div class="card"><h3>⚖️ Four lenses on “${esc(L?.name||'the leader')}”</h3>
+${LENSES.map(([k,t,q])=>`<div style="margin:8px 0"><b>${t}</b> <span class="muted">– ${q}</span>
+<div><button class="btn small ${S.lenses[k]==='ok'?'ok':'ghost'}" onclick="set('lenses.${k}','ok',true)">Passes</button><button class="btn small ${S.lenses[k]==='concern'?'danger':'ghost'}" onclick="set('lenses.${k}','concern',true)">Concern</button></div>
+${S.lenses[k]==='concern'?`<input placeholder="What is the concern?" value="${esc(S.lenses[k+'Note'])}" oninput="set('lenses.${k}Note',this.value)">`:''}</div>`).join('')}
+${theory('The four lenses','Decisions are checked through four ethical approaches: <b>utilitarian</b> (most good for most people), <b>individualism</b> (long-term self-interest), <b>moral rights</b> (respect for people's rights) and <b>justice</b> (fair, impartial treatment). A concern on any lens must be answered before deciding.')}
+</div>
+<div class="card"><h3>🧲 Escalation check</h3>
+<label>Are we deciding whether to continue something we already put time or money into?</label>
+<div><button class="btn small ${S.esc.continuing==='yes'?'':'ghost'}" onclick="set('esc.continuing','yes',true)">Yes</button><button class="btn small ${S.esc.continuing==='no'?'':'ghost'}" onclick="set('esc.continuing','no',true)">No</button></div>
+${S.esc.continuing==='yes'?`<label>What have we already spent? (this is a sunk cost – it is gone either way)</label><input value="${esc(S.esc.sunk)}" oninput="set('esc.sunk',this.value)">
+<label>If we started fresh today, would we still choose this?</label>
+<div><button class="btn small ${S.esc.fresh==='yes'?'ok':'ghost'}" onclick="set('esc.fresh','yes',true)">Yes</button><button class="btn small ${S.esc.fresh==='no'?'danger':'ghost'}" onclick="set('esc.fresh','no',true)">No</button></div>
+${S.esc.fresh==='no'?'<div class="note bad">Warning: escalation of commitment. You may be continuing only because of what you already spent.</div>':''}`:''}
+<label>Stop rule: we will stop or change course if…</label>
+<input placeholder="e.g. fewer than 50 sign-ups after 3 weeks" value="${esc(S.esc.kill)}" oninput="set('esc.kill',this.value)">
+${theory('Escalation of commitment','<b>Escalation of commitment</b> means continuing to invest in a failing course of action because of what was already invested. FairCall separates sunk costs, asks the "fresh start" question and makes the team set a <b>stop rule</b> in advance.')}
+</div>
+${navBtns(true)}`;
+}
+function buildMessage(){
+const d=S.d,o=S.options.find(x=>x.id===S.final.option);
+const ranked=matrix();const lines=[];
+lines.push('DECISION: '+(d.type==='programmed'?(d.title||'Routine decision')+' – decided by our rule.':(o?o.name:'(choose an option)')));
+lines.push('QUESTION: '+(d.title||'—'));
+if(d.type==='programmed'){lines.push('RULE WE USED: '+(d.rule||'—'));}
+else{
+lines.push('HOW WE DECIDED: '+({consensus:'Consensus',majority:'Majority after scoring',owner:'Owner decided after hearing everyone'}[d.method]||'—')+'. Owner: '+mname(d.owner)+'.');
+lines.push('WHY: '+(S.final.why||'—'));
+if(ranked.length&&ranked[0].n)lines.push('SCORES (1–5): '+ranked.map(r=>r.o.name+' '+r.avg.toFixed(1)).join(' | '));
+if(o&&o.evidence)lines.push('EVIDENCE: '+o.evidence);
+const st=o&&outcomeStats(o.id);if(st&&d.condition==='risk')lines.push('EXPECTED VALUE: '+Math.round(st.ev).toLocaleString());
+if(S.da.text)lines.push('RISKS WE DISCUSSED: '+S.da.text);
+if(S.esc.kill)lines.push('WE WILL STOP IF: '+S.esc.kill);
+}
+if(S.final.next)lines.push('NEXT STEPS:
+'+S.final.next);
+if(S.final.review)lines.push('REVIEW DATE: '+S.final.review);
+lines.push('PLEASE REPLY: ✅ I understand | 🤝 I disagree but commit | ❓ I have a question');
+return lines.join('
+');
+}
+function stepDecide(){
+const L=leader();if(!S.final.option&&L){S.final.option=L.id;save()}
+const msg=buildMessage();const issues=plainCheck((S.final.why||'')+'
+'+(S.final.next||''));
+const contrib=contributions();const max=Math.max(1,...contrib.map(c=>c.n));
+const silent=contrib.filter(c=>c.n===0);
+return `<div class="card"><h2>Decide & tell everyone</h2>
+<p class="lead">Write the decision in plain, simple English so every member reads it the same way, in any first language.</p>
+${S.d.type!=='programmed'?`<label>Final choice</label><select onchange="set('final.option',this.value,true)">${S.options.map(o=>opt(o.id,o.name+(L&&o.id===L.id?' (top score)':''),S.final.option)).join('')}</select>
+${L&&S.final.option&&S.final.option!==L.id?'<div class="note warn">You chose a different option from the top score. Explain why below – that is fine, but it must be clear.</div>':''}`:''}
+<label>Why? (2–3 short sentences)</label><textarea oninput="set('final.why',this.value)" onchange="render()">${esc(S.final.why)}</textarea>
+<label>Next steps (one per line: who – what – by when)</label><textarea oninput="set('final.next',this.value)" onchange="render()">${esc(S.final.next)}</textarea>
+<label>Review date</label><input type="date" value="${esc(S.final.review)}" onchange="set('final.review',this.value,true)">
+<h3 style="margin-top:14px">Plain-English check</h3>
+${issues.length?issues.map(i=>`<div class="note warn">${esc(i)}</div>`).join(''):'<div class="note ok">✔ No idioms, slang or very long sentences found.</div>'}
+</div>
+<div class="card"><h3>📣 Message for the group chat</h3>
+<pre class="msg" id="msg">${esc(msg)}</pre>
+<button class="btn" onclick="copyMsg()">Copy message</button>
+<span id="copied" class="muted"></span></div>
+<div class="card"><h3>Did everyone understand?</h3>
+${S.team.map(m=>`<div class="row" style="align-items:center;margin:4px 0"><div style="flex:2"><b>${esc(m.name)}</b> <span class="muted">${esc(m.country)}</span></div>
+<div style="flex:3">${[['ok','✅ Understand'],['commit','🤝 Disagree, commit'],['q','❓ Question']].map(([k,t])=>`<button class="btn small ${S.acks[m.id]===k?'':'ghost'}" onclick="S.acks['${m.id}']=S.acks['${m.id}']==='${k}'?'':'${k}';save();render()">${t}</button>`).join('')}</div></div>`).join('')}
+${Object.values(S.acks).includes('q')?'<div class="note warn">Someone has a question. Answer it before you act.</div>':''}
+</div>
+<div class="card"><h3>⚖️ Fairness report</h3>
+<p class="muted">Who took part in this decision? (counts ideas, private worries, scoring, devil's advocate, confirmation)</p>
+${contrib.map(c=>`<div style="margin:8px 0"><div class="row"><div style="flex:3"><b>${esc(c.m.name)}</b> <span class="muted">${c.parts.join(', ')||'no input yet'}</span></div><div style="flex:0 0 30px;text-align:right">${c.n}</div></div>
+<div class="bar"><i style="width:${c.n/max100}%;background:${c.n===0?'var(--bad)':'var(--brand)'}"></i></div></div>`).join('')}
+${silent.length?`<div class="note bad">Not heard yet: <b>${silent.map(c=>esc(c.m.name)).join(', ')}</b>. Ask them directly before you finish.</div>`:'<div class="note ok">Everyone took part. ✔</div>'}
+</div>
+<div class="card"><button class="btn ok" onclick="saveHistory()">💾 Save to decision log</button>
+<button class="btn ghost" onclick="exportJSON()">Download record (.json)</button>
+${S.history.length?`<h3 style="margin-top:14px">Decision log</h3>${S.history.slice().reverse().map(h=>`<div class="opt"><div class="t">${esc(h.title)}</div><div class="muted">${esc(h.date)} · ${esc(h.choice)}</div></div>`).join('')}`:''}
+</div>
+${navBtns(false)}`;
+}
+/* ---------- helpers & actions ---------- /
+function opt(v,t,cur){return `<option value="${esc(v)}" ${String(v)===String(cur)?'selected':''}>${esc(t)}</option>`}
+function navBtns(canNext){
+return `<div class="navbtns">${S.step>0?`<button class="btn ghost" onclick="go(${S.step-1})">← Back</button>`:'<span></span>'}
+${S.step<STEPS.length-1?`<button class="btn" onclick="go(${S.step+1})" ${canNext?'':'title="Finish this step first"'}>${canNext?'Next →':'Next (step not finished) →'}</button>`:''}</div>`;
+}
+function copyMsg(){const t=buildMessage();const done=()=>{document.getElementById('copied').textContent=' Copied ✔'};
+if(navigator.clipboard)navigator.clipboard.writeText(t).then(done).catch(()=>fallbackCopy(t,done));else fallbackCopy(t,done)}
+function fallbackCopy(t,done){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+function saveHistory(){const o=S.options.find(x=>x.id===S.final.option);S.history.push({title:S.d.title||'Untitled',date:new Date().toISOString().slice(0,10),choice:S.d.type==='programmed'?'By rule':(o?o.name:'—')});save();render()}
+function exportJSON(){const b=new Blob([JSON.stringify({decision:S.d,options:S.options,criteria:S.criteria,results:matrix().map(r=>({option:r.o.name,score:+r.avg.toFixed(2),spread:+r.spread.toFixed(2)})),final:S.final,message:buildMessage()},null,2)],{type:'application/json'});
+const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='faircall-decision.json';a.click()}
+function resetAll(){if(confirm('Start a new decision? The current one will be cleared (the team and decision log are kept).')){const t=S.team,h=S.history,rb=S.rulebook||[];S=blank();S.team=t;S.history=h;S.rulebook=rb;save();render()}}
+function loadExample(){
+if(S.team.length&&!confirm('Replace the current data with the example?'))return;
+S=blank();
+const T=[['Kotryna','Lithuania','Lithuanian'],['Mateo','Spain','Spanish'],['Aisha','Nigeria','English'],['Jonas','Germany','German'],['Mei','China','Mandarin']].map(([n,c,l])=>({id:uid(),name:n,country:c,lang:l}));
+S.team=T;
+S.d={title:'Which channel gets our €2,000 launch budget?',context:'Our study-planner app launches in February. If we do not choose this week, we lose the creator booking slots.',deadline:'2026-12-15',reversible:'no',type:'non',rule:'',condition:'risk',owner:T[0].id,method:'owner'};
+const O=[{id:uid(),name:'TikTok student creators',evidence:'Test post in Nov: 12k views, 80 sign-ups, cost €150.',by:T[1].id},
+{id:uid(),name:'University ambassadors',evidence:'ISM pilot: 5 ambassadors brought 140 sign-ups in 2 weeks for €300.',by:T[4].id},
+{id:uid(),name:'Google search ads',evidence:'',by:T[3].id}];
+S.options=O;S.revealed=true;
+T.forEach(m=>S.ideasDone[m.id]=true);
+S.concerns[T[4].id]='The TikTok idea is popular in the chat, but nobody has checked how many viewers actually keep using the app.';
+S.concerns[T[2].id]='Ambassadors need training time. Who will do it?';
+S.criteria=[{id:uid(),name:'Cost per active user',w:5},{id:uid(),name:'Evidence strength',w:4},{id:uid(),name:'Fits our skills',w:3},{id:uid(),name:'Speed to launch',w:2}];
+const pattern={ // member index -> option index -> scores per criterion
+0:[[4,3,4,5],[4,4,3,3],[2,1,3,4]],1:[[5,4,5,5],[3,4,3,2],[2,2,2,4]],2:[[3,3,4,4],[4,5,3,3],[2,1,2,4]],3:[[2,3,3,4],[5,5,4,3],[3,2,3,4]]};
+Object.entries(pattern).forEach(([mi,rows])=>{const m=T[mi];S.scores[m.id]={};rows.forEach((r,oi)=>{S.scores[m.id][O[oi].id]={};r.forEach((v,ci)=>S.scores[m.id][O[oi].id][S.criteria[ci].id]=v)});S.scoreDone[m.id]=true});
+S.outcomes[O[0].id]=[{label:'Goes viral',p:15,v:2500},{label:'Normal reach',p:55,v:700},{label:'Flops',p:30,v:150}];
+S.outcomes[O[1].id]=[{label:'Strong campus uptake',p:40,v:1400},{label:'Average',p:50,v:900},{label:'Ambassadors drop out',p:10,v:200}];
+S.outcomes[O[2].id]=[{label:'Good keywords',p:30,v:900},{label:'Expensive clicks',p:70,v:300}];
+S.da={member:T[1].id,text:'Ambassadors only reach one or two universities, so we cannot grow fast. Training takes time we do not have before February.',reply:'Start with 3 universities where we already have members, and use one 1-hour online training.'};
+S.gt={silent:'no',rush:'no',pressure:'no',noevidence:'no',unanimous:'no',personal:'no',hurt:'no',private:'no'};
+S.rulebook=[{q:'Spending under €50',rule:'The person who owns the task decides and posts the receipt in #finance.'},{q:'Which day is our weekly call?',rule:'Sunday 18:00 Vilnius time. Change only with 4 of 5 votes.'}];
+S.lenses={util:'ok',indiv:'ok',rights:'ok',justice:'concern',justiceNote:'Ambassadors should be paid fairly, not only with free merch.'};
+S.esc={continuing:'no',sunk:'',fresh:'',kill:'Fewer than 300 active users by 15 March'};
+S.final={option:O[1].id,why:'The ambassador pilot has the best evidence. It also has the highest expected value. We will pay ambassadors a fair fee.',next:'Kotryna – contact 3 universities – 18 Dec
+Aisha – write the 1-hour training – 8 Jan
+Mei – track active users each week – from 1 Feb',review:'2027-03-15'};
+S.step=0;save();render();
+}
+function render(){
+document.getElementById('nav').innerHTML=STEPS.map((s,i)=>`<button class="${i===S.step?'on':''} ${i<S.step?'done':''}" onclick="go(${i})">${s}</button>`).join('');
+document.getElementById('app').innerHTML=[stepTeam,stepFrame,stepIdeas,stepEvaluate,stepChallenge,stepDecide][S.step]();
+}
+render();
+</script>
+</body>
+</html>
